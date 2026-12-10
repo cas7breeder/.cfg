@@ -26,6 +26,12 @@ vim.opt.signcolumn = "yes"
 
 vim.opt.updatetime = 50
 
+-- Hide the command line row when it is not in use. The experimental ui2
+-- message layer shows messages in a floating window instead of forcing
+-- "Press ENTER" prompts, which cmdheight=0 otherwise triggers often.
+vim.opt.cmdheight = 0
+require("vim._core.ui2").enable({ msg = { targets = "msg" } })
+
 -- ?
 --vim.opt.isfname:append("@-@")
 --vim.opt.colorcolumn = "80"

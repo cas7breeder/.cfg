@@ -120,8 +120,6 @@ alias sshu="/usr/bin/gitui -d $HOME/work/sshconfig -w $HOME/.ssh"
 
 alias pm="pacman"
 # Sync repos
-alias pmy="sudo pacman -Sy"
-# Sync repos and update packages (upgrade)
 alias pmu="sudo pacman -Syu"
 # Search for package
 alias pms="pacman -Ss"
@@ -130,7 +128,7 @@ alias pmr="sudo pacman -Rns"
 # Remove unused packages/orphans and their configs (cleanup)
 alias pmcl="sudo pacman -Rns \$(pacman -Qqtd)"
 # Install a package
-alias pmi="sudo pacman -S"
+alias pmi="sudo pacman -Sy"
 # List files created by installing the package
 alias pml="pacman -Ql"
 # Show the package of file's origin
@@ -220,3 +218,5 @@ bind '"\C-o":"lfcd\C-m"'
 
 # GUI sudo password prompt for non-tty contexts (e.g. Claude Code). Use: sudo -A <cmd>
 export SUDO_ASKPASS="$HOME/.local/bin/sudo-askpass"
+# Make claude code draw on the main screen
+export CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1

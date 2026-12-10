@@ -67,6 +67,8 @@
 
 [includeIf "gitdir:~/work/"]
     path = ~/.config/git/forgejo.inc
+[includeIf "gitdir:~/work/.cfg/"]
+    path = ~/.config/git/personal.inc
 
 [includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
     path = ~/.config/git/personal.inc

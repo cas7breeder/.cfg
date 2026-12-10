@@ -1,6 +1,6 @@
+# No default identity: a repo matching no includeIf below refuses to commit.
 [user]
-    name = cas7breeder
-    email = castbreeder@posteo.net
+    useConfigOnly = true
 
 [core]
     editor = /usr/bin/nvim
@@ -62,3 +62,20 @@
     defaultBranch = master
 [push]
     autoSetupRemote = true
+
+# Identity per location/remote; later matches win.
+
+[includeIf "gitdir:~/work/"]
+    path = ~/.config/git/forgejo.inc
+
+[includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
+    path = ~/.config/git/personal.inc
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/**"]
+    path = ~/.config/git/personal.inc
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+    path = ~/.config/git/personal.inc
+
+[includeIf "hasconfig:remote.*.url:ssh://git@forgejo.inlp.fyi:2222/**"]
+    path = ~/.config/git/forgejo.inc
+[includeIf "hasconfig:remote.*.url:https://forgejo.inlp.fyi/**"]
+    path = ~/.config/git/forgejo.inc

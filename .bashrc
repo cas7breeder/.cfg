@@ -157,6 +157,11 @@ alias clc='pushd "$(mktemp -d /tmp/claude-conv.XXXX)" && /usr/bin/claude "cavema
 alias cl="/usr/bin/claude"
 alias ca="claude agents"
 
+# Tmux new named session <name>
+alias tmn="tmux new -s"
+# Tmux join a grouped session <name>
+alias tmg="tmux new-session -t"
+
 # For human readability
 alias sdelta="delta --side-by-side"
 

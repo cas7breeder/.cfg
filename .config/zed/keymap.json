@@ -27,7 +27,10 @@
       "d": "project_panel::Delete",
       "space e": "project_panel::Toggle",
       "ctrl-h": "project_panel::CollapseAllEntries",
-      "ctrl-l": "project_panel::ExpandAllEntries"
+      "ctrl-l": "project_panel::ExpandAllEntries",
+      // No select-middle action exists, so shift-m stays unbound
+      "shift-h": "menu::SelectFirst",
+      "shift-l": "menu::SelectLast"
     }
   },
   // Pane navigation with alt-h/j/k/l, matching nvim/tmux;

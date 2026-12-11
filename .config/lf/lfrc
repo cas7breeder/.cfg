@@ -60,8 +60,9 @@ map <a-f> push $touch<space>
 # TODO: Dedicated keys for file opener actions
 #map o &mimeopen $f
 #map O $mimeopen --ask $f
-map ov open-in-vscode
-map O open-dir-in-vscode
+map oz open-in-zed
+map O open-dir-in-zed
+map oa add-to-zed
 
 map q                               # remap default quit
 map Q quit
@@ -195,16 +196,19 @@ cmd chmod_toggle ${{
     lf -remote "send $id reload"
 }}
 
-# Open selected files in VSCode
-cmd open-in-vscode ${{
-    printf "%s\n" "$fx" | xargs -r -d '\n' sh -c 'code -n -- "$@" >/dev/null 2>&1 & disown' _
+# Open selected files/dirs in one new Zed window
+cmd open-in-zed &{{
+    IFS=$'\n'
+    zeditor -n -- $fx
 }}
 
-# Open current directory or a workspace file in VSCode
-cmd open-dir-in-vscode ${{
-    if [[ "${f%.code-workspace}" != "$f" ]]; then
-        code -n -- "$f" >/dev/null 2>&1 & disown
-    else
-        code -n -- "$PWD" >/dev/null 2>&1 & disown
-    fi
+# Open lf's current directory in a new Zed window
+cmd open-dir-in-zed &{{
+    zeditor -n -- "$PWD"
+}}
+
+# Add selected dirs as extra roots to the open Zed project (multi-root)
+cmd add-to-zed &{{
+    IFS=$'\n'
+    zeditor -a -- $fx
 }}

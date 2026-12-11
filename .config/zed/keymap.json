@@ -1,0 +1,104 @@
+[
+  // Global: disable ctrl-shift-w (close window) and ctrl-q (quit) to avoid accidental quits
+  {
+    "bindings": {
+      "ctrl-shift-w": null,
+      "ctrl-q": null
+    }
+  },
+  // Vim normal/visual mode: space-prefixed "leader" bindings
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "space v": "pane::SplitVertical",
+      "space h": "pane::SplitHorizontal",
+      "space e": "project_panel::Toggle",
+      "space s": "workspace::Save"
+    }
+  },
+  // File tree (nvim-tree style file operations)
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "alt-f": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory",
+      "r": "project_panel::Rename",
+      "d": "project_panel::Delete",
+      "space e": "project_panel::Toggle"
+    }
+  },
+  // Pane navigation with alt-h/j/k/l, matching nvim/tmux;
+  // tab navigation with ctrl-alt-h/l, matching tmux/VS Code
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-alt-h": "pane::ActivatePreviousItem",
+      "ctrl-alt-l": "pane::ActivateNextItem",
+      "alt-shift-h": "pane::SwapItemLeft",
+      "alt-shift-l": "pane::SwapItemRight",
+      "alt-q": "pane::CloseActiveItem",
+      "alt-h": "workspace::ActivatePaneLeft",
+      "alt-j": "workspace::ActivatePaneDown",
+      "alt-k": "workspace::ActivatePaneUp",
+      "alt-l": "workspace::ActivatePaneRight"
+    }
+  },
+  // Editor: overrides the default alt-l/k/j edit-prediction bindings
+  // and ctrl-alt-h (delete to previous subword start)
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-alt-h": "pane::ActivatePreviousItem",
+      "ctrl-alt-l": "pane::ActivateNextItem",
+      "alt-h": "workspace::ActivatePaneLeft",
+      "alt-j": "workspace::ActivatePaneDown",
+      "alt-k": "workspace::ActivatePaneUp",
+      "alt-l": "workspace::ActivatePaneRight"
+    }
+  },
+  // Like VS Code: alt-q does not close the tab while in insert mode
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "alt-q": null
+    }
+  },
+  // Edit predictions: accept next word / next line (tab still accepts all)
+  {
+    "context": "Editor && edit_prediction",
+    "bindings": {
+      "alt-w": "editor::AcceptNextWordEditPrediction",
+      "alt-e": "editor::AcceptNextLineEditPrediction"
+    }
+  },
+  // Agent panel: alt-l moves panes; alt-m cycles favorite models
+  {
+    "context": "AcpThread",
+    "bindings": {
+      "alt-l": "workspace::ActivatePaneRight",
+      "alt-m": "agent::CycleFavoriteModels"
+    }
+  },
+  {
+    "context": "AcpThread > Editor",
+    "bindings": {
+      "alt-l": "workspace::ActivatePaneRight",
+      "alt-m": "agent::CycleFavoriteModels"
+    }
+  },
+  // Git commit message: alt-l moves panes; alt-g generates the message
+  {
+    "context": "CommitEditor > Editor",
+    "bindings": {
+      "alt-l": "workspace::ActivatePaneRight",
+      "alt-g": "git::GenerateCommitMessage"
+    }
+  },
+  {
+    "context": "GitCommit > Editor",
+    "bindings": {
+      "alt-l": "workspace::ActivatePaneRight",
+      "alt-g": "git::GenerateCommitMessage"
+    }
+  }
+]

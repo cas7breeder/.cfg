@@ -144,6 +144,9 @@ alias pmf="pacman -F"
 # List installed packages
 alias pmq="pacman -Qq"
 
+# Update yay packages
+alias yu="yay -Syu"
+
 # List dependency tree of a package
 alias pt="pactree"
 # List which packages depend on a package

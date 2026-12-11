@@ -7,13 +7,47 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "project_panel": {
+    "dock": "right",
+  },
+  "outline_panel": {
+    "dock": "right",
+  },
+  "collaboration_panel": {
+    "dock": "right",
+  },
+  "agent": {
+    "dock": "left",
+    "favorite_models": [],
+    "model_parameters": [],
+    "inline_assistant_model": {
+      "provider": "zed.dev",
+      "model": "gemini-4-hydrogen"
+    },
+    "commit_message_model": {
+      "provider": "zed.dev",
+      "model": "gemini-3-flash",
+    },
+    "commit_message_instructions": "One-line subject. Body only if the diff doesn't show why, max 2 lines."
+  },
+  "edit_predictions": {
+    "provider": "zed",
+    "disabled_globs": ["...", "**/openbao-init.json", "**/*.tfstate*", "**/vault.yml", "**/.vault_pass", "**/proxmox_token", "**/zitadel-machine-key.json"]
+  },
+  "git_panel": {
+    "dock": "right",
+  },
+  "git": {
+    "date_format": "locale",
+  },
+  "proxy": "",
   "icon_theme": {
     "mode": "dark",
     "light": "Zed (Default)",
-    "dark": "Zed (Default)"
+    "dark": "Zed (Default)",
   },
   "vim": {
-    "toggle_relative_line_numbers": true
+    "toggle_relative_line_numbers": true,
   },
   "on_last_window_closed": "quit_app",
   "when_closing_with_no_tabs": "keep_window_open",

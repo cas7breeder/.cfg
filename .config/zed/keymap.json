@@ -13,7 +13,8 @@
       "space v": "pane::SplitVertical",
       "space h": "pane::SplitHorizontal",
       "space e": "project_panel::Toggle",
-      "space s": "workspace::Save"
+      "space s": "workspace::Save",
+      "space m": "workspace::ToggleZoom"
     }
   },
   // File tree (nvim-tree style file operations)
@@ -54,6 +55,35 @@
       "alt-j": "workspace::ActivatePaneDown",
       "alt-k": "workspace::ActivatePaneUp",
       "alt-l": "workspace::ActivatePaneRight"
+    }
+  },
+  // Popups: ctrl-j / ctrl-k for next / previous item
+  {
+    "context": "Editor && (showing_code_actions || showing_completions)",
+    "bindings": {
+      "ctrl-j": "editor::ContextMenuNext",
+      "ctrl-k": "editor::ContextMenuPrevious",
+      // Zed has no page action for menus: emulate by moving 5 items
+      "ctrl-d": ["workspace::SendKeystrokes", "down down down down down"],
+      "ctrl-u": ["workspace::SendKeystrokes", "up up up up up"]
+    }
+  },
+  {
+    "context": "Picker > Editor",
+    "bindings": {
+      "ctrl-j": "menu::SelectNext",
+      "ctrl-k": "menu::SelectPrevious",
+      "ctrl-d": ["workspace::SendKeystrokes", "down down down down down"],
+      "ctrl-u": ["workspace::SendKeystrokes", "up up up up up"]
+    }
+  },
+  {
+    "context": "TabSwitcher",
+    "bindings": {
+      "ctrl-j": "menu::SelectNext",
+      "ctrl-k": "menu::SelectPrevious",
+      "ctrl-d": ["workspace::SendKeystrokes", "ctrl-down ctrl-down ctrl-down ctrl-down ctrl-down"],
+      "ctrl-u": ["workspace::SendKeystrokes", "ctrl-up ctrl-up ctrl-up ctrl-up ctrl-up"]
     }
   },
   // Like VS Code: alt-q does not close the tab while in insert mode

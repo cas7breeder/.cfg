@@ -25,7 +25,9 @@
       "shift-a": "project_panel::NewDirectory",
       "r": "project_panel::Rename",
       "d": "project_panel::Delete",
-      "space e": "project_panel::Toggle"
+      "space e": "project_panel::Toggle",
+      "ctrl-h": "project_panel::CollapseAllEntries",
+      "ctrl-l": "project_panel::ExpandAllEntries"
     }
   },
   // Pane navigation with alt-h/j/k/l, matching nvim/tmux;
@@ -84,6 +86,20 @@
       "ctrl-k": "menu::SelectPrevious",
       "ctrl-d": ["workspace::SendKeystrokes", "ctrl-down ctrl-down ctrl-down ctrl-down ctrl-down"],
       "ctrl-u": ["workspace::SendKeystrokes", "ctrl-up ctrl-up ctrl-up ctrl-up ctrl-up"]
+    }
+  },
+  // Project search: alt-f toggles the include/exclude path filters
+  // (the default ctrl-alt-f is shadowed by project_search::OpenTextFinder)
+  {
+    "context": "ProjectSearchBar",
+    "bindings": {
+      "alt-f": "project_search::ToggleFilters"
+    }
+  },
+  {
+    "context": "ProjectSearchView",
+    "bindings": {
+      "alt-f": "project_search::ToggleFilters"
     }
   },
   // Like VS Code: alt-q does not close the tab while in insert mode

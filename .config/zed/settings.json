@@ -7,6 +7,11 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
   "vim": {
     "toggle_relative_line_numbers": true
   },
@@ -15,19 +20,26 @@
   "telemetry": {
     "diagnostics": false,
     "metrics": false,
-    "anthropic_retention": false
+    "anthropic_retention": false,
   },
   "vim_mode": true,
   "agent_servers": {
     "claude-acp": {
-      "type": "registry"
-    }
+      "type": "registry",
+    },
   },
+  "completion_menu_scrollbar": "always",
   "ui_font_size": 16,
   "buffer_font_size": 15,
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "One Light",
-    "dark": "One Dark",
+    "dark": "Catppuccin Frappé - No Italics",
+  },
+  "languages": {
+    "JavaScript": { "enable_language_server": false },
+    "TypeScript": { "enable_language_server": false },
+    "TSX": { "enable_language_server": false },
+    "CSS": { "enable_language_server": false },
   },
 }

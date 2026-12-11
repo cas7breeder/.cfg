@@ -46,7 +46,10 @@
       "alt-h": "workspace::ActivatePaneLeft",
       "alt-j": "workspace::ActivatePaneDown",
       "alt-k": "workspace::ActivatePaneUp",
-      "alt-l": "workspace::ActivatePaneRight"
+      "alt-l": "workspace::ActivatePaneRight",
+      "ctrl-`": null,
+      "ctrl-~": null,
+      "ctrl-j": null
     }
   },
   // Editor: overrides the default alt-l/k/j edit-prediction bindings

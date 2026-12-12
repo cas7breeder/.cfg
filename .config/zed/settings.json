@@ -31,6 +31,7 @@
     "commit_message_instructions": "One-line subject. Body only if the diff doesn't show why, max 2 lines."
   },
   "edit_predictions": {
+    "allow_data_collection": "no",
     "provider": "zed",
     "disabled_globs": ["...", "**/openbao-init.json", "**/*.tfstate*", "**/vault.yml", "**/.vault_pass", "**/proxmox_token", "**/zitadel-machine-key.json"]
   },

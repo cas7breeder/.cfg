@@ -14,8 +14,11 @@
       "space h": "pane::SplitHorizontal",
       "space e": "project_panel::Toggle",
       "space s": "workspace::Save",
-      "space m": "workspace::ToggleZoom",
-      "space o": "workspace::OpenFiles"
+      "ctrl-q": "workspace::ToggleZoom",
+      "space o": "workspace::OpenFiles",
+      "space r": "editor::Rename",
+      "space t": ["pane::CloseOtherItems", { "close_pinned": false }],
+      "space c": "workspace::SwapPaneAdjacent"
     }
   },
   // File tree (nvim-tree style file operations)
@@ -31,7 +34,18 @@
       "ctrl-l": "project_panel::ExpandAllEntries",
       // No select-middle action exists, so shift-m stays unbound
       "shift-h": "menu::SelectFirst",
-      "shift-l": "menu::SelectLast"
+      "shift-l": "menu::SelectLast",
+      "ctrl-k p": "workspace::CopyPath",
+      "ctrl-k r": "workspace::CopyRelativePath",
+      "ctrl-k shift-r": "project_panel::RevealInFileManager"
+    }
+  },
+  // Image viewer handles no copy-path action; keep reveal on the same key as the editor
+  {
+    "context": "ImageViewer",
+    "bindings": {
+      "ctrl-k r": null,
+      "ctrl-k shift-r": "editor::RevealInFileManager"
     }
   },
   // Pane navigation with alt-h/j/k/l, matching nvim/tmux;
@@ -48,6 +62,10 @@
       "alt-j": "workspace::ActivatePaneDown",
       "alt-k": "workspace::ActivatePaneUp",
       "alt-l": "workspace::ActivatePaneRight",
+      "ctrl-q": "workspace::ToggleZoom",
+      "ctrl-shift-q": "vim::ResetPaneSizes",
+      "alt-=": "vim::ResizePaneRight",
+      "alt--": "vim::ResizePaneLeft",
       "ctrl-`": null,
       "ctrl-~": null,
       "ctrl-j": null
@@ -63,7 +81,9 @@
       "alt-h": "workspace::ActivatePaneLeft",
       "alt-j": "workspace::ActivatePaneDown",
       "alt-k": "workspace::ActivatePaneUp",
-      "alt-l": "workspace::ActivatePaneRight"
+      "alt-l": "workspace::ActivatePaneRight",
+      "ctrl-k r": "workspace::CopyRelativePath",
+      "ctrl-k shift-r": "editor::RevealInFileManager"
     }
   },
   // Popups: ctrl-j / ctrl-k for next / previous item
@@ -114,6 +134,20 @@
     "context": "Editor && vim_mode == insert",
     "bindings": {
       "alt-q": null
+    }
+  },
+  // ctrl-q zooms, ctrl-shift-q equalizes panes everywhere: overrides vim literal-insert and terminal passthrough
+  {
+    "context": "Editor && (vim_mode == insert || vim_mode == replace || vim_mode == waiting)",
+    "bindings": {
+      "ctrl-q": "workspace::ToggleZoom",
+      "ctrl-shift-q": "vim::ResetPaneSizes"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-q": "workspace::ToggleZoom"
     }
   },
   // Edit predictions: accept next word / next line (tab still accepts all)

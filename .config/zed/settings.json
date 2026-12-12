@@ -48,6 +48,7 @@
   },
   "vim": {
     "toggle_relative_line_numbers": true,
+    "use_system_clipboard": "on_yank",
   },
   "on_last_window_closed": "quit_app",
   "when_closing_with_no_tabs": "keep_window_open",

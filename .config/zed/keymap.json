@@ -13,6 +13,8 @@
       "space v": "pane::SplitVertical",
       "space h": "pane::SplitHorizontal",
       "space e": "project_panel::Toggle",
+      "space a": "agent::Toggle",
+      "space w": "multi_workspace::ToggleWorkspaceSidebar",
       "space s": "workspace::Save",
       "ctrl-q": "workspace::ToggleZoom",
       "space o": "workspace::OpenFiles",
@@ -196,6 +198,19 @@
       "l": null,
       "j": "menu::SelectNext",
       "k": "menu::SelectPrevious"
+    }
+  },
+  // Threads sidebar: alt-q closes it (kept last to override the insert-mode alt-q null)
+  {
+    "context": "ThreadsSidebar",
+    "bindings": {
+      "alt-q": "multi_workspace::CloseWorkspaceSidebar"
+    }
+  },
+  {
+    "context": "ThreadsSidebar > Editor",
+    "bindings": {
+      "alt-q": "multi_workspace::CloseWorkspaceSidebar"
     }
   }
 ]

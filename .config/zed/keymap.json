@@ -14,7 +14,8 @@
       "space h": "pane::SplitHorizontal",
       "space e": "project_panel::Toggle",
       "space s": "workspace::Save",
-      "space m": "workspace::ToggleZoom"
+      "space m": "workspace::ToggleZoom",
+      "space o": "workspace::OpenFiles"
     }
   },
   // File tree (nvim-tree style file operations)
@@ -151,6 +152,16 @@
     "bindings": {
       "alt-l": "workspace::ActivatePaneRight",
       "alt-g": "git::GenerateCommitMessage"
+    }
+  },
+  // Built-in dialogs (unsaved changes etc.): j/k instead of the default h/l
+  {
+    "context": "Prompt",
+    "bindings": {
+      "h": null,
+      "l": null,
+      "j": "menu::SelectNext",
+      "k": "menu::SelectPrevious"
     }
   }
 ]

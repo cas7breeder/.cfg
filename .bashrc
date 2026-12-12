@@ -229,3 +229,6 @@ export SUDO_ASKPASS="$HOME/.local/bin/sudo-askpass"
 
 # Make claude code draw on the main screen
 export CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1
+
+# Arch claude-code wrapper sets DISABLE_UPDATES=1; keep plugin auto-update working
+export FORCE_AUTOUPDATE_PLUGINS=1

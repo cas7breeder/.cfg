@@ -187,13 +187,13 @@ colors() {
             fgc=${fgc#37} # white
             bgc=${bgc#40} # black
 
-            vals="${fgc:+$fgc;}${bgc}"
+            vals="${fgc}${fgc:+;}${bgc}"
             vals=${vals%%;}
 
             seq0="${vals:+\e[${vals}m}"
             printf "  %-9s" "${seq0:-(default)}"
             printf " ${seq0}TEXT\e[m"
-            printf " \e[${vals:+${vals+$vals;}}1mBOLD\e[m"
+            printf " \e[${vals}${vals:+;}1mBOLD\e[m"
         done
         echo; echo
     done
@@ -226,5 +226,6 @@ bind '"\C-o":"lfcd\C-m"'
 
 # GUI sudo password prompt for non-tty contexts (e.g. Claude Code). Use: sudo -A <cmd>
 export SUDO_ASKPASS="$HOME/.local/bin/sudo-askpass"
+
 # Make claude code draw on the main screen
 export CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1
